@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application de Messagerie Professionnelle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside>
+        <h2>Tableau de bord</h2>
+        <hr>
+        <button onclick="showSection('messages')" aria-label="Afficher la section des messages">Messages</button>
+    </aside>
+    <main>
+        <section id="messages" class="tabSection active">
+            <h1>Messages</h1>
+            <div class="search-container">
+                <input type="text" id="searchMessages" placeholder="Rechercher un message ou un auteur..." aria-label="Rechercher dans les messages">
+            </div>
+            <label for="currentUserSelect">Sélectionner l'utilisateur connecté :</label>
+            <div class="search-container">
+                <input type="text" id="searchUsers" placeholder="Rechercher un utilisateur..." aria-label="Rechercher un utilisateur">
+            </div>
+            <select id="currentUserSelect" onchange="setCurrentUser()" aria-label="Choisir un utilisateur connecté">
+                <!-- Options remplies par JS -->
+            </select>
+            <div id="filterInfo" role="status"></div>
+            <div class="card">
+                <div id="messageList">
+                    <!-- Messages rendus par JS -->
+                </div>
+                <div class="pagination" id="pagination">
+                    <!-- Boutons de pagination -->
+                </div>
+            </div>
+            <form id="createForm" onsubmit="event.preventDefault(); createMessage();">
+                <textarea id="newContent" placeholder="Tapez votre message..." aria-label="Nouveau message" required maxlength="500"></textarea>
+                <button type="submit" class="success">Envoyer</button>
+            </form>
+            <div id="messageDetails" role="dialog" aria-labelledby="detailsTitle">
+                <h2 id="detailsTitle">Détails du message</h2>
+                <div id="detailsContent"></div>
+                <button id="closeDetails" onclick="closeDetails()" aria-label="Fermer la fenêtre de détails">Fermer</button>
+            </div>
+            <div id="toast" class="toast"></div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
